@@ -1,0 +1,14 @@
+# Versions used for the release's local CPU tests; not a reconstructed GPU environment.
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+pyarrow==25.0.1
+torch==2.8.0
+duckdb==1.5.6
+openpyxl==3.1.5
+joblib==1.6.0
+pytest==9.1.1
+ruff==0.16.9
+build==1.6.1
+cffconvert==2.0.0

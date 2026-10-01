@@ -1,0 +1,9 @@
+Mature-label replay
+Copyright 2026 The MLR authors
+
+This repository contains the research implementation accompanying
+"Mature-Label Replay for online prediction with delayed outcomes and restricted feature access."
+
+Licensed under the Apache License, Version 2.0. The license applies to this
+software, not to the externally hosted datasets. Dependencies retain their
+own licenses. No dataset files or third-party package source are bundled.

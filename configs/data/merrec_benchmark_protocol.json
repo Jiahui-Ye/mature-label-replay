@@ -1,0 +1,94 @@
+{
+  "registration_id": "MerRec-MLR-temporal-benchmark-20260729",
+  "status": "LOCKED_BEFORE_EXPANDED_PREPROCESSING_OR_MODEL_EXECUTION",
+  "dataset": "MerRec",
+  "source": "https://huggingface.co/datasets/mercari-us/merrec",
+  "license": "CC BY-NC 4.0",
+  "origin_utc": "2023-05-01T00:00:00Z",
+  "prediction_task": {
+    "event": "earliest item_like per user_id-item_id-UTC-hour",
+    "positive": "same user_id and item_id has buy_comp strictly later and no more than 168 hours after the prediction event",
+    "final_label_horizon_hours": 168,
+    "wait_hours": [
+      1,
+      6,
+      24,
+      72,
+      168
+    ]
+  },
+  "temporal_partitions_hours": {
+    "history_warmup_excluded": [
+      0,
+      168
+    ],
+    "pretraining": [
+      168,
+      744
+    ],
+    "mature_anchor": [
+      744,
+      1296
+    ],
+    "embargo_excluded": [
+      1296,
+      1464
+    ],
+    "development_validation_stream": [
+      1464,
+      2952
+    ],
+    "locked_final_test_stream": [
+      2952,
+      4224
+    ],
+    "maturation_tail_excluded": [
+      4224,
+      4392
+    ]
+  },
+  "feature_groups": {
+    "block_1": "time, price, and strictly prior user/item/category behavior counts",
+    "block_2": "three-level product taxonomy",
+    "block_3": "brand, condition, size, color, and shipper attributes",
+    "block_4": "item identifier",
+    "block_5": "user identifier"
+  },
+  "regimes": {
+    "all_fields": [
+      "block_1",
+      "block_2",
+      "block_3",
+      "block_4",
+      "block_5"
+    ],
+    "drop_block_5": [
+      "block_1",
+      "block_2",
+      "block_3",
+      "block_4"
+    ],
+    "drop_blocks_4_5": [
+      "block_1",
+      "block_2",
+      "block_3"
+    ],
+    "core_block": [
+      "block_1"
+    ]
+  },
+  "leakage_controls": [
+    "All history windows end before the scoring UTC hour.",
+    "buy_start and buy_comp are excluded from contemporaneous predictors.",
+    "Numeric normalization uses pretraining rows only.",
+    "The final test cannot be read by the tuning summarizer before one configuration is locked.",
+    "The last seven days are label-only maturation support and are never scored."
+  ],
+  "model_selection": {
+    "development_data": "July-August only",
+    "final_test_data": "September through 23 October only",
+    "primary_metric": "worst-regime LogLoss",
+    "selection_rule": "Choose one configuration from development data, then execute MISS and that configuration once on the final temporal test with five seeds.",
+    "dataset_replacement_after_test": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "LOCKED_AFTER_OFFICIAL_TRANSFER_BEFORE_SOURCE_ROW_INSPECTION",
+  "dataset_family": "Stanford SNAP location check-ins",
+  "files": {
+    "gowalla": {
+      "name": "loc-gowalla_totalCheckins.txt.gz",
+      "bytes": 105470044,
+      "sha256": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0"
+    }
+  },
+  "transfer": "Direct segmented downloads from the official Stanford SNAP URLs; no mirror used.",
+  "next_gate": "Decompression integrity, published row counts, schema, coordinate range, temporal support, duplicates, outcome prevalence, and label-clock audit."
+}

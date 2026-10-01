@@ -1,0 +1,13 @@
+{
+  "status": "LOCKED_AFTER_OFFICIAL_FILE_AUDIT_BEFORE_ANY_SNAP_MODEL_RUN",
+  "dataset_family": "Stanford SNAP location check-ins",
+  "conflict": {
+    "gowalla": {
+      "provider_page_summary_rows": 6442890,
+      "official_gzip_decompressed_lines": 6442892,
+      "difference": 2
+    }
+  },
+  "decision": "Use the complete official files as transferred from the provider URLs. Record their exact byte lengths, SHA-256 values, and decompressed line counts; do not delete rows merely to force agreement with the webpage summaries.",
+  "evidence_precedence": "The byte- and hash-identified official downloadable objects are the actual analytical sources and therefore control row accounting. The provider-page counts remain recorded as conflicting descriptive metadata."
+}

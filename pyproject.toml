@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mature-label-replay"
+version = "0.1.0"
+description = "Mature-Label Replay for online prediction with delayed outcomes and restricted feature access"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "numpy>=2.3,<3", "pandas>=3.0,<4", "scikit-learn>=1.9,<2",
+  "torch==2.8.0", "pyarrow>=25,<26",
+]
+
+[project.optional-dependencies]
+data = ["duckdb>=1.5,<2", "openpyxl>=3.1"]
+dev = ["pytest>=8,<10", "ruff>=0.15", "build>=1.2", "cffconvert>=2"]
+
+[project.urls]
+Repository = "https://github.com/Jiahui-Ye/mature-label-replay"
+
+[project.scripts]
+mlr-run = "mlr.experiment:main"
+mlr-evaluate = "mlr.evaluation:main"
+mlr-smoke = "mlr.smoke:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pdm_cvr/*" = ["E402", "F401", "F841"]
+"scripts/preprocessing/*" = ["F401", "F841"]

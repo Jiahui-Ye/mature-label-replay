@@ -1,0 +1,102 @@
+{
+  "registration_version": "2026-08-01.v1",
+  "status": "LOCKED_BEFORE_SOURCE_TRANSFER_INSPECTION_OR_MODELING",
+  "dataset_id": "ucsd_steam_reviews_v2",
+  "official_source": {
+    "landing_page": "https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data",
+    "version_2_link": "https://cseweb.ucsd.edu/~wckang/steam_reviews.json.gz",
+    "bytes": 1338063248,
+    "last_modified": "2019-12-01T05:19:40Z",
+    "etag": "4fc13990-5989d9c1d3300",
+    "reported_reviews": 7793069,
+    "reported_review_users": 25799,
+    "reported_items": 15474
+  },
+  "prediction_unit": "one exact-deduplicated Steam Version-2 review event",
+  "required_source_fields": [
+    "username",
+    "product_id",
+    "date",
+    "hours",
+    "early_access"
+  ],
+  "label": {
+    "horizon_hours": 168,
+    "definition": "positive iff the same username's next strictly later review is for a different product and occurs within 168 hours",
+    "attribution": "only the immediately preceding strictly earlier review event receives the label",
+    "ties": "reviews sharing a calendar date are simultaneous and are not future outcomes"
+  },
+  "cleaning": [
+    "parse the official JSON-lines gzip without eval",
+    "exclude malformed username, product_id, or ISO date records before labels",
+    "require nonnegative finite hours when hours is present",
+    "collapse exact duplicates over username, product_id, date, hours, and early_access before labels",
+    "preserve the full selected time population; no outcome-dependent sampling"
+  ],
+  "time_protocol": {
+    "origin_rule": "Let T be 00:00 UTC on the calendar day after the maximum valid source date. Set origin=T-17520 hours. The rule depends only on timestamp metadata.",
+    "relative_hours": {
+      "warmup": [
+        0,
+        168
+      ],
+      "pretrain": [
+        168,
+        11664
+      ],
+      "anchor": [
+        11664,
+        12384
+      ],
+      "embargo": [
+        12384,
+        12552
+      ],
+      "dev": [
+        12552,
+        14952
+      ],
+      "later": [
+        14952,
+        17352
+      ],
+      "tail": [
+        17352,
+        17520
+      ]
+    },
+    "selection_rule": "configuration search and selection use dev only; later stays sealed until freeze"
+  },
+  "source_gate": {
+    "expected_source_rows": 7793069,
+    "minimum_active_days_each_of_dev_and_later": 90,
+    "required_positive_coverage": "every active day has both classes",
+    "overall_scored_positive_rate_percent": [
+      0.2,
+      30.0
+    ],
+    "required": [
+      "official byte count matches",
+      "transport identity ranges and registered mirror SHA-256 pass",
+      "source row count and row accounting reconcile",
+      "required fields are present without semantic guessing",
+      "strict timestamp ordering and same-day tie handling pass",
+      "independent compact audit passes before modeling"
+    ]
+  },
+  "planned_feature_blocks": {
+    "block_1": "calendar and cyclical time",
+    "block_2": "current hours/early-access state and strictly prior user/product activity histories",
+    "block_3": "current early-access bucket",
+    "block_4": "product identifier",
+    "block_5": "hashed username"
+  },
+  "planned_views": [
+    "all_fields",
+    "drop_block5",
+    "drop_blocks4_5",
+    "core"
+  ],
+  "advance_rule": "Run zero models unless all source and independent compact gates pass; after modeling, advance only configurations improving all four views.",
+  "paper_status": "frozen"
+}
