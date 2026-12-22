@@ -1,4 +1,4 @@
-# MLR
+# Mature-Label Replay
 
 `MLR.py` · Python 3.12.7 · NumPy 2.2.5 · PyTorch 2.7.1
 
