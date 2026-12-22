@@ -1,9 +1,0 @@
-include LICENSE NOTICE CITATION.cff README.md
-include requirements*.txt .gitignore .gitattributes
-recursive-include configs *.json
-recursive-include docs *.md *.json *.bib
-recursive-include scripts *.py
-recursive-include tests *.py
-recursive-include .github *.yml
-global-exclude *.pyc
-global-exclude __pycache__
